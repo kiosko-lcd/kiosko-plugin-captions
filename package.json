@@ -1,0 +1,85 @@
+{
+  "name": "kiosko-plugin-captions",
+  "version": "0.1.0",
+  "description": "Live captions on a small USB LCD panel: what is said in the room or in a call, transcribed on your own computer by Whisper (whisper.cpp), and translated if you want. For people who hear badly, and meetings in another language. Listens only while the widget is on a panel; the audio never leaves the machine nor is written to disk.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
+  "keywords": [
+    "kiosko",
+    "kiosko-plugin",
+    "lcd",
+    "widgets",
+    "productivity",
+    "captions",
+    "subtitles",
+    "accessibility",
+    "hearing",
+    "whisper",
+    "whisper.cpp",
+    "speech-to-text",
+    "transcription",
+    "translation"
+  ],
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-captions#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiosko-lcd/kiosko-plugin-captions.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiosko-lcd/kiosko-plugin-captions/issues"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "kiosko": {
+    "plugin": "./dist/index.js",
+    "id": "captions",
+    "sdk": "^0.2.0",
+    "languages": [
+      "en",
+      "es",
+      "de",
+      "zh-Hant",
+      "zh-Hans"
+    ],
+    "manifest": "./kiosko-manifest.json"
+  },
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "files": [
+    "dist",
+    "docs",
+    "kiosko-manifest.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --max-old-space-size=1536 --conditions=source --test \"src/**/*.test.ts\"",
+    "check": "tsc -p tsconfig.json",
+    "docs": "node --conditions=source scripts/docs.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@kiosko/sdk": "^0.2.0"
+  },
+  "devDependencies": {
+    "@kiosko/core": "^0.2.16",
+    "@kiosko/sdk": "^0.2.16",
+    "@loksly/lcd-canvas-kit": "^0.2.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}

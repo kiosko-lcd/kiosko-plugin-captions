@@ -1,0 +1,1419 @@
+{
+  "manifest": 1,
+  "id": "captions",
+  "package": "kiosko-plugin-captions",
+  "name": {
+    "en": "Live captions",
+    "es": "Subtítulos en directo",
+    "de": "Live-Untertitel",
+    "zh-Hans": "实时字幕",
+    "zh-Hant": "即時字幕"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Live captions on the panel: what is said in the room or in a call, transcribed on this machine by Whisper (whisper.cpp), and translated if you want. For people who hear badly, and meetings in another language. It listens only while a captions widget is on a panel, shows \"● Listening\" whenever it does, and the audio never leaves this computer nor is written to disk.",
+    "es": "Subtítulos en directo en el panel: lo que se dice en la sala o en una llamada, transcrito en este equipo por Whisper (whisper.cpp), y traducido si quieres. Para quien oye mal, y para reuniones en otro idioma. Solo escucha mientras haya un widget de subtítulos en un panel, muestra «● Escuchando» siempre que lo hace, y el audio nunca sale de este ordenador ni se escribe en disco.",
+    "de": "Live-Untertitel auf dem Panel: was im Raum oder in einem Anruf gesagt wird, auf diesem Rechner von Whisper (whisper.cpp) transkribiert und auf Wunsch übersetzt. Für Schwerhörige und Besprechungen in einer anderen Sprache. Hört nur zu, solange ein Untertitel-Widget auf einem Panel ist, zeigt dann immer „● Hört zu“, und der Ton verlässt diesen Computer nie und wird nie auf die Platte geschrieben.",
+    "zh-Hans": "在面板上显示实时字幕：房间里或通话中说的话，由 Whisper（whisper.cpp）在本机转写，并可翻译。适合听力不好的人，也适合外语会议。只在面板上有字幕小组件时收听，收听时始终显示「● 正在收听」；音频绝不离开这台电脑，也绝不写入磁盘。",
+    "zh-Hant": "在面板上顯示即時字幕：房間裡或通話中說的話，由 Whisper（whisper.cpp）在本機轉寫，並可翻譯。適合聽力不好的人，也適合外語會議。只在面板上有字幕小工具時收聽，收聽時始終顯示「● 正在收聽」；音訊絕不離開這台電腦，也絕不寫入磁碟。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-captions#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-captions",
+  "icon": "captions",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "productivity"
+  ],
+  "tags": [
+    "accessibility",
+    "captions",
+    "subtitles",
+    "whisper",
+    "transcription",
+    "meetings",
+    "translation"
+  ],
+  "permissions": {
+    "network": [
+      "huggingface.co",
+      "lan"
+    ],
+    "exec": [
+      "whisper-server",
+      "pw-record",
+      "pw-dump",
+      "parec",
+      "pactl",
+      "arecord",
+      "ffmpeg"
+    ],
+    "files": [
+      "/opt/homebrew/bin",
+      "/usr/local/bin",
+      "/home/linuxbrew/.linuxbrew/bin",
+      "user"
+    ],
+    "devices": [
+      "microphone",
+      "audio"
+    ],
+    "env": [
+      "KIOSKO_CAPTIONS_FAKE_CAPTURE",
+      "KIOSKO_CAPTIONS_FAKE_LOOP",
+      "KIOSKO_CAPTIONS_FAKE_SPEED"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "captions/captions: llmUrl",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "captions/captions: serverUrl",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "captions/captions: enginePath",
+      "risk": [
+        "exec"
+      ],
+      "secret": false
+    },
+    {
+      "path": "captions/captions: modelPath",
+      "risk": [
+        "path"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "captions/live",
+      "name": {
+        "en": "Live captions",
+        "es": "Subtítulos en directo",
+        "de": "Live-Untertitel",
+        "zh-Hans": "实时字幕",
+        "zh-Hant": "即時字幕"
+      },
+      "description": {
+        "en": "What is said in the room or in a call, as it is said: the last lines, large, newest at the bottom. Transcribed on this machine by Whisper; listens only while this is on a panel, with \"● Listening\" showing.",
+        "es": "Lo que se dice en la sala o en una llamada, según se dice: las últimas líneas, grandes, la más nueva abajo. Transcrito en este equipo por Whisper; solo escucha mientras esto está en un panel, con «● Escuchando» a la vista.",
+        "de": "Was im Raum oder in einem Anruf gesagt wird, während es gesagt wird: die letzten Zeilen, groß, die neueste unten. Auf diesem Rechner von Whisper transkribiert; hört nur zu, solange das auf einem Panel ist, mit sichtbarem „● Hört zu“.",
+        "zh-Hans": "房间里或通话中正在说的话：最后几行，大字显示，最新的在最下面。由 Whisper 在本机转写；只在此小组件显示在面板上时收听，并显示「● 正在收听」。",
+        "zh-Hant": "房間裡或通話中正在說的話：最後幾行，大字顯示，最新的在最下面。由 Whisper 在本機轉寫；只在此小工具顯示在面板上時收聽，並顯示「● 正在收聽」。"
+      },
+      "icon": "captions",
+      "category": "productivity",
+      "tags": [
+        "accessibility",
+        "captions",
+        "subtitles",
+        "whisper",
+        "transcription",
+        "meetings"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 36
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "captions/captions"
+      ],
+      "options": {
+        "default": {
+          "maxLines": 3,
+          "clearAfterMs": 60000,
+          "showLanguage": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "maxLines": {
+            "title": "Lines",
+            "description": "How many lines of captions; fewer are bigger.",
+            "default": 3,
+            "x-ui": {
+              "label": {
+                "en": "Lines",
+                "es": "Líneas",
+                "de": "Zeilen",
+                "zh-Hans": "行数",
+                "zh-Hant": "行數"
+              },
+              "help": {
+                "en": "How many lines of captions; fewer are bigger.",
+                "es": "Cuántas líneas de subtítulos; menos, más grandes.",
+                "de": "Wie viele Zeilen Untertitel; weniger sind größer.",
+                "zh-Hans": "显示几行字幕；行数越少字越大。",
+                "zh-Hant": "顯示幾行字幕；行數越少字越大。"
+              }
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "clearAfterMs": {
+            "title": "Clear after a silence of",
+            "description": "Then the widget shows that nobody is speaking (and counts as empty). 0: keep the last lines.",
+            "default": 60000,
+            "x-ui": {
+              "label": {
+                "en": "Clear after a silence of",
+                "es": "Borrar tras un silencio de",
+                "de": "Leeren nach einer Stille von",
+                "zh-Hans": "安静多久后清空",
+                "zh-Hant": "安靜多久後清空"
+              },
+              "help": {
+                "en": "Then the widget shows that nobody is speaking (and counts as empty). 0: keep the last lines.",
+                "es": "Luego el widget muestra que nadie habla (y cuenta como vacío). 0: mantener las últimas líneas.",
+                "de": "Dann zeigt das Widget, dass niemand spricht (und gilt als leer). 0: die letzten Zeilen behalten.",
+                "zh-Hans": "之后小组件显示「没有人在说话」（并视为空）。0 = 保留最后几行。",
+                "zh-Hant": "之後小工具顯示「沒有人在說話」（並視為空）。0 = 保留最後幾行。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "showLanguage": {
+            "title": "Show the language",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the language",
+                "es": "Mostrar el idioma",
+                "de": "Sprache zeigen",
+                "zh-Hans": "显示语言",
+                "zh-Hant": "顯示語言"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/live.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "captions/translated",
+      "name": {
+        "en": "Translated captions",
+        "es": "Subtítulos traducidos",
+        "de": "Übersetzte Untertitel",
+        "zh-Hans": "翻译字幕",
+        "zh-Hant": "翻譯字幕"
+      },
+      "description": {
+        "en": "Live captions translated: into English by Whisper itself, or into any language by a local LLM (Ollama, llama.cpp, LM Studio). For a meeting in a language you don't speak. Everything stays on this machine.",
+        "es": "Subtítulos en directo traducidos: al inglés por el propio Whisper, o a cualquier idioma por un LLM local (Ollama, llama.cpp, LM Studio). Para una reunión en un idioma que no hablas. Todo se queda en este equipo.",
+        "de": "Live-Untertitel übersetzt: ins Englische von Whisper selbst, oder in jede Sprache von einem lokalen LLM (Ollama, llama.cpp, LM Studio). Für eine Besprechung in einer Sprache, die du nicht sprichst. Alles bleibt auf diesem Rechner.",
+        "zh-Hans": "实时字幕的翻译：由 Whisper 本身译成英文，或由本地大模型（Ollama、llama.cpp、LM Studio）译成任意语言。适合听不懂的语言的会议。一切都留在本机。",
+        "zh-Hant": "即時字幕的翻譯：由 Whisper 本身譯成英文，或由本機大型模型（Ollama、llama.cpp、LM Studio）譯成任意語言。適合聽不懂的語言的會議。一切都留在本機。"
+      },
+      "icon": "languages",
+      "category": "productivity",
+      "tags": [
+        "accessibility",
+        "captions",
+        "translation",
+        "whisper",
+        "meetings"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 36
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "captions/captions"
+      ],
+      "options": {
+        "default": {
+          "maxLines": 3,
+          "clearAfterMs": 60000,
+          "showOriginal": false
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "maxLines": {
+            "title": "Lines",
+            "description": "How many lines of captions; fewer are bigger.",
+            "default": 3,
+            "x-ui": {
+              "label": {
+                "en": "Lines",
+                "es": "Líneas",
+                "de": "Zeilen",
+                "zh-Hans": "行数",
+                "zh-Hant": "行數"
+              },
+              "help": {
+                "en": "How many lines of captions; fewer are bigger.",
+                "es": "Cuántas líneas de subtítulos; menos, más grandes.",
+                "de": "Wie viele Zeilen Untertitel; weniger sind größer.",
+                "zh-Hans": "显示几行字幕；行数越少字越大。",
+                "zh-Hant": "顯示幾行字幕；行數越少字越大。"
+              }
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "clearAfterMs": {
+            "title": "Clear after a silence of",
+            "description": "Then the widget shows that nobody is speaking (and counts as empty). 0: keep the last lines.",
+            "default": 60000,
+            "x-ui": {
+              "label": {
+                "en": "Clear after a silence of",
+                "es": "Borrar tras un silencio de",
+                "de": "Leeren nach einer Stille von",
+                "zh-Hans": "安静多久后清空",
+                "zh-Hant": "安靜多久後清空"
+              },
+              "help": {
+                "en": "Then the widget shows that nobody is speaking (and counts as empty). 0: keep the last lines.",
+                "es": "Luego el widget muestra que nadie habla (y cuenta como vacío). 0: mantener las últimas líneas.",
+                "de": "Dann zeigt das Widget, dass niemand spricht (und gilt als leer). 0: die letzten Zeilen behalten.",
+                "zh-Hans": "之后小组件显示「没有人在说话」（并视为空）。0 = 保留最后几行。",
+                "zh-Hant": "之後小工具顯示「沒有人在說話」（並視為空）。0 = 保留最後幾行。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "showOriginal": {
+            "title": "Show the original under each line",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Show the original under each line",
+                "es": "Mostrar el original bajo cada línea",
+                "de": "Original unter jeder Zeile zeigen",
+                "zh-Hans": "在每行下方显示原文",
+                "zh-Hant": "在每行下方顯示原文"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/translated.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "captions/captions",
+      "name": {
+        "en": "Live captions",
+        "es": "Subtítulos en directo",
+        "de": "Live-Untertitel",
+        "zh-Hans": "实时字幕",
+        "zh-Hant": "即時字幕"
+      },
+      "description": {
+        "en": "What is said in the room or in a call, transcribed on this machine by Whisper (whisper.cpp), and translated if you want. Listens only while a captions widget is on a panel; the audio never leaves this computer and is never written to disk.",
+        "es": "Lo que se dice en la sala o en una llamada, transcrito en este equipo por Whisper (whisper.cpp), y traducido si quieres. Solo escucha mientras haya un widget de subtítulos en un panel; el audio nunca sale de este ordenador ni se escribe en disco.",
+        "de": "Was im Raum oder in einem Anruf gesagt wird, auf diesem Rechner von Whisper (whisper.cpp) transkribiert und auf Wunsch übersetzt. Hört nur zu, solange ein Untertitel-Widget auf einem Panel ist; der Ton verlässt diesen Computer nie und wird nie auf die Platte geschrieben.",
+        "zh-Hans": "房间里或通话中说的话，由 Whisper（whisper.cpp）在本机转写，并可翻译。只在面板上有字幕小组件时收听；音频绝不离开这台电脑，也绝不写入磁盘。",
+        "zh-Hant": "房間裡或通話中說的話，由 Whisper（whisper.cpp）在本機轉寫，並可翻譯。只在面板上有字幕小工具時收聽；音訊絕不離開這台電腦，也絕不寫入磁碟。"
+      },
+      "polled": false,
+      "options": {
+        "default": {
+          "input": "microphone",
+          "device": "",
+          "language": "auto",
+          "chineseScript": "auto",
+          "model": "base-q5_1",
+          "showPartial": true,
+          "translateWith": "whisper",
+          "translateTo": "en",
+          "llmUrl": "http://127.0.0.1:11434/v1",
+          "llmModel": "qwen2.5:3b",
+          "listenFrom": "",
+          "listenTo": "",
+          "onlyWorkHours": false,
+          "forgetAfterMs": 600000,
+          "sensitivity": 50,
+          "serverUrl": "",
+          "allowLan": false,
+          "enginePath": "",
+          "modelPath": "",
+          "threads": 0,
+          "fitContext": true,
+          "tool": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "input": {
+            "title": "Listen to",
+            "description": "This computer's sound: on Linux, what plays on an output (PipeWire or PulseAudio); on macOS a loopback device (BlackHole), on Windows \"Stereo Mix\" or VB-Cable.",
+            "default": "microphone",
+            "x-ui": {
+              "label": {
+                "en": "Listen to",
+                "es": "Escuchar",
+                "de": "Zuhören",
+                "zh-Hans": "收听",
+                "zh-Hant": "收聽"
+              },
+              "help": {
+                "en": "This computer's sound: on Linux, what plays on an output (PipeWire or PulseAudio); on macOS a loopback device (BlackHole), on Windows \"Stereo Mix\" or VB-Cable.",
+                "es": "El sonido de este ordenador: en Linux, lo que suena en una salida (PipeWire o PulseAudio); en macOS un dispositivo de bucle (BlackHole), en Windows «Mezcla estéreo» o VB-Cable.",
+                "de": "Der Ton dieses Computers: unter Linux, was auf einem Ausgang läuft (PipeWire oder PulseAudio); unter macOS ein Loopback-Gerät (BlackHole), unter Windows „Stereomix“ oder VB-Cable.",
+                "zh-Hans": "这台电脑的声音：Linux 上为某个输出正在播放的声音（PipeWire 或 PulseAudio）；macOS 需回环设备（BlackHole），Windows 需「立体声混音」或 VB-Cable。",
+                "zh-Hant": "這台電腦的聲音：Linux 上為某個輸出正在播放的聲音（PipeWire 或 PulseAudio）；macOS 需迴路裝置（BlackHole），Windows 需「立體聲混音」或 VB-Cable。"
+              },
+              "labels": {
+                "microphone": {
+                  "en": "The microphone (the room)",
+                  "es": "El micrófono (la sala)",
+                  "de": "Das Mikrofon (der Raum)",
+                  "zh-Hans": "麦克风（房间里的声音）",
+                  "zh-Hant": "麥克風（房間裡的聲音）"
+                },
+                "monitor": {
+                  "en": "This computer's sound (a call, a video)",
+                  "es": "El sonido de este ordenador (una llamada, un vídeo)",
+                  "de": "Der Ton dieses Computers (ein Anruf, ein Video)",
+                  "zh-Hans": "这台电脑的声音（通话、视频）",
+                  "zh-Hant": "這台電腦的聲音（通話、影片）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "microphone",
+              "monitor"
+            ]
+          },
+          "device": {
+            "title": "Device",
+            "description": "Empty: the system default (its default output, for its sound). The list shows the inputs and outputs seen.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Device",
+                "es": "Dispositivo",
+                "de": "Gerät",
+                "zh-Hans": "设备",
+                "zh-Hant": "裝置"
+              },
+              "help": {
+                "en": "Empty: the system default (its default output, for its sound). The list shows the inputs and outputs seen.",
+                "es": "Vacío: el predeterminado del sistema (su salida predeterminada, para su sonido). La lista muestra las entradas y salidas vistas.",
+                "de": "Leer: der Standard des Systems (sein Standardausgang, für seinen Ton). Die Liste zeigt die gesehenen Ein- und Ausgänge.",
+                "zh-Hans": "留空 = 系统默认设备（收听电脑声音时为默认输出）。列表显示检测到的输入和输出。",
+                "zh-Hant": "留空 = 系統預設裝置（收聽電腦聲音時為預設輸出）。清單顯示偵測到的輸入和輸出。"
+              },
+              "placeholder": "default",
+              "choices": {
+                "source": "captions/captions",
+                "list": "devices"
+              }
+            },
+            "type": "string"
+          },
+          "language": {
+            "title": "Spoken language",
+            "description": "Detect it: Whisper guesses for every sentence (a meeting in two languages works). Fixed: more accurate and a little faster.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Spoken language",
+                "es": "Idioma hablado",
+                "de": "Gesprochene Sprache",
+                "zh-Hans": "说话的语言",
+                "zh-Hant": "說話的語言"
+              },
+              "help": {
+                "en": "Detect it: Whisper guesses for every sentence (a meeting in two languages works). Fixed: more accurate and a little faster.",
+                "es": "Detectarlo: Whisper lo adivina en cada frase (vale para una reunión en dos idiomas). Fijo: más preciso y algo más rápido.",
+                "de": "Erkennen: Whisper rät bei jedem Satz (auch für Besprechungen in zwei Sprachen). Fest: genauer und etwas schneller.",
+                "zh-Hans": "自动识别：Whisper 逐句判断（双语会议也可以）。固定语言：更准确，也稍快。",
+                "zh-Hant": "自動辨識：Whisper 逐句判斷（雙語會議也可以）。固定語言：更準確，也稍快。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Detect it",
+                  "es": "Detectarlo",
+                  "de": "Erkennen",
+                  "zh-Hans": "自动识别",
+                  "zh-Hant": "自動辨識"
+                },
+                "en": {
+                  "en": "English",
+                  "es": "inglés",
+                  "de": "Englisch",
+                  "zh-Hans": "英语",
+                  "zh-Hant": "英文"
+                },
+                "es": {
+                  "en": "Spanish",
+                  "es": "español",
+                  "de": "Spanisch",
+                  "zh-Hans": "西班牙语",
+                  "zh-Hant": "西班牙文"
+                },
+                "de": {
+                  "en": "German",
+                  "es": "alemán",
+                  "de": "Deutsch",
+                  "zh-Hans": "德语",
+                  "zh-Hant": "德文"
+                },
+                "zh": {
+                  "en": "Chinese",
+                  "es": "chino",
+                  "de": "Chinesisch",
+                  "zh-Hans": "中文",
+                  "zh-Hant": "中文"
+                },
+                "fr": {
+                  "en": "French",
+                  "es": "francés",
+                  "de": "Französisch",
+                  "zh-Hans": "法语",
+                  "zh-Hant": "法文"
+                },
+                "it": {
+                  "en": "Italian",
+                  "es": "italiano",
+                  "de": "Italienisch",
+                  "zh-Hans": "意大利语",
+                  "zh-Hant": "義大利文"
+                },
+                "pt": {
+                  "en": "Portuguese",
+                  "es": "portugués",
+                  "de": "Portugiesisch",
+                  "zh-Hans": "葡萄牙语",
+                  "zh-Hant": "葡萄牙文"
+                },
+                "ca": {
+                  "en": "Catalan",
+                  "es": "catalán",
+                  "de": "Katalanisch",
+                  "zh-Hans": "加泰罗尼亚语",
+                  "zh-Hant": "加泰蘭文"
+                },
+                "eu": {
+                  "en": "Basque",
+                  "es": "euskera",
+                  "de": "Baskisch",
+                  "zh-Hans": "巴斯克语",
+                  "zh-Hant": "巴斯克文"
+                },
+                "gl": {
+                  "en": "Galician",
+                  "es": "gallego",
+                  "de": "Galicisch",
+                  "zh-Hans": "加利西亚语",
+                  "zh-Hant": "加利西亞文"
+                },
+                "nl": {
+                  "en": "Dutch",
+                  "es": "neerlandés",
+                  "de": "Niederländisch",
+                  "zh-Hans": "荷兰语",
+                  "zh-Hant": "荷蘭文"
+                },
+                "pl": {
+                  "en": "Polish",
+                  "es": "polaco",
+                  "de": "Polnisch",
+                  "zh-Hans": "波兰语",
+                  "zh-Hant": "波蘭文"
+                },
+                "ru": {
+                  "en": "Russian",
+                  "es": "ruso",
+                  "de": "Russisch",
+                  "zh-Hans": "俄语",
+                  "zh-Hant": "俄文"
+                },
+                "uk": {
+                  "en": "Ukrainian",
+                  "es": "ucraniano",
+                  "de": "Ukrainisch",
+                  "zh-Hans": "乌克兰语",
+                  "zh-Hant": "烏克蘭文"
+                },
+                "ja": {
+                  "en": "Japanese",
+                  "es": "japonés",
+                  "de": "Japanisch",
+                  "zh-Hans": "日语",
+                  "zh-Hant": "日文"
+                },
+                "ko": {
+                  "en": "Korean",
+                  "es": "coreano",
+                  "de": "Koreanisch",
+                  "zh-Hans": "韩语",
+                  "zh-Hant": "韓文"
+                },
+                "ar": {
+                  "en": "Arabic",
+                  "es": "árabe",
+                  "de": "Arabisch",
+                  "zh-Hans": "阿拉伯语",
+                  "zh-Hant": "阿拉伯文"
+                },
+                "hi": {
+                  "en": "Hindi",
+                  "es": "hindi",
+                  "de": "Hindi",
+                  "zh-Hans": "印地语",
+                  "zh-Hant": "印地文"
+                },
+                "tr": {
+                  "en": "Turkish",
+                  "es": "turco",
+                  "de": "Türkisch",
+                  "zh-Hans": "土耳其语",
+                  "zh-Hant": "土耳其文"
+                },
+                "sv": {
+                  "en": "Swedish",
+                  "es": "sueco",
+                  "de": "Schwedisch",
+                  "zh-Hans": "瑞典语",
+                  "zh-Hant": "瑞典文"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "en",
+              "es",
+              "de",
+              "zh",
+              "fr",
+              "it",
+              "pt",
+              "ca",
+              "eu",
+              "gl",
+              "nl",
+              "pl",
+              "ru",
+              "uk",
+              "ja",
+              "ko",
+              "ar",
+              "hi",
+              "tr",
+              "sv"
+            ]
+          },
+          "chineseScript": {
+            "title": "Chinese characters",
+            "description": "Whisper writes Chinese in either script; this nudges it towards one.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Chinese characters",
+                "es": "Caracteres chinos",
+                "de": "Chinesische Schrift",
+                "zh-Hans": "中文字形",
+                "zh-Hant": "中文字形"
+              },
+              "help": {
+                "en": "Whisper writes Chinese in either script; this nudges it towards one.",
+                "es": "Whisper escribe el chino en cualquiera de las dos escrituras; esto lo orienta hacia una.",
+                "de": "Whisper schreibt Chinesisch in beiden Schriften; das lenkt es zu einer.",
+                "zh-Hans": "Whisper 输出的中文可能是简体也可能是繁体；此项引导它使用其中一种。",
+                "zh-Hant": "Whisper 輸出的中文可能是簡體也可能是繁體；此項引導它使用其中一種。"
+              },
+              "advanced": true,
+              "labels": {
+                "auto": {
+                  "en": "Kiosko's language",
+                  "es": "El idioma de Kiosko",
+                  "de": "Die Sprache von Kiosko",
+                  "zh-Hans": "跟随 Kiosko 的语言",
+                  "zh-Hant": "跟隨 Kiosko 的語言"
+                },
+                "hans": {
+                  "en": "Simplified",
+                  "es": "Simplificado",
+                  "de": "Vereinfacht",
+                  "zh-Hans": "简体",
+                  "zh-Hant": "簡體"
+                },
+                "hant": {
+                  "en": "Traditional",
+                  "es": "Tradicional",
+                  "de": "Traditionell",
+                  "zh-Hans": "繁体",
+                  "zh-Hant": "繁體"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "hans",
+              "hant"
+            ]
+          },
+          "model": {
+            "title": "Whisper model",
+            "description": "Downloaded once from huggingface.co into the plugin's data folder. Larger: more accurate, more CPU.",
+            "default": "base-q5_1",
+            "x-ui": {
+              "label": {
+                "en": "Whisper model",
+                "es": "Modelo de Whisper",
+                "de": "Whisper-Modell",
+                "zh-Hans": "Whisper 模型",
+                "zh-Hant": "Whisper 模型"
+              },
+              "help": {
+                "en": "Downloaded once from huggingface.co into the plugin's data folder. Larger: more accurate, more CPU.",
+                "es": "Se descarga una vez de huggingface.co a la carpeta de datos del plugin. Más grande: más preciso y más CPU.",
+                "de": "Wird einmal von huggingface.co in den Datenordner des Plugins geladen. Größer: genauer, mehr CPU.",
+                "zh-Hans": "从 huggingface.co 下载一次，存入插件的数据文件夹。越大越准确，也越耗 CPU。",
+                "zh-Hant": "從 huggingface.co 下載一次，存入外掛的資料夾。越大越準確，也越耗 CPU。"
+              },
+              "labels": {
+                "tiny": {
+                  "en": "Tiny (78 MB): fastest, rough",
+                  "es": "Tiny (78 MB): el más rápido, aproximado",
+                  "de": "Tiny (78 MB): am schnellsten, grob",
+                  "zh-Hans": "Tiny（78 MB）：最快，较粗略",
+                  "zh-Hant": "Tiny（78 MB）：最快，較粗略"
+                },
+                "tiny-q5_1": {
+                  "en": "Tiny, compressed (32 MB)",
+                  "es": "Tiny, comprimido (32 MB)",
+                  "de": "Tiny, komprimiert (32 MB)",
+                  "zh-Hans": "Tiny，压缩版（32 MB）",
+                  "zh-Hant": "Tiny，壓縮版（32 MB）"
+                },
+                "base": {
+                  "en": "Base (148 MB)",
+                  "es": "Base (148 MB)",
+                  "de": "Base (148 MB)",
+                  "zh-Hans": "Base（148 MB）",
+                  "zh-Hant": "Base（148 MB）"
+                },
+                "base-q5_1": {
+                  "en": "Base, compressed (60 MB): recommended",
+                  "es": "Base, comprimido (60 MB): recomendado",
+                  "de": "Base, komprimiert (60 MB): empfohlen",
+                  "zh-Hans": "Base，压缩版（60 MB）：推荐",
+                  "zh-Hant": "Base，壓縮版（60 MB）：推薦"
+                },
+                "small": {
+                  "en": "Small (488 MB): best, slow",
+                  "es": "Small (488 MB): el mejor, lento",
+                  "de": "Small (488 MB): am besten, langsam",
+                  "zh-Hans": "Small（488 MB）：最准，较慢",
+                  "zh-Hant": "Small（488 MB）：最準，較慢"
+                },
+                "small-q5_1": {
+                  "en": "Small, compressed (190 MB): for Chinese",
+                  "es": "Small, comprimido (190 MB): para chino",
+                  "de": "Small, komprimiert (190 MB): für Chinesisch",
+                  "zh-Hans": "Small，压缩版（190 MB）：适合中文",
+                  "zh-Hant": "Small，壓縮版（190 MB）：適合中文"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "tiny",
+              "tiny-q5_1",
+              "base",
+              "base-q5_1",
+              "small",
+              "small-q5_1"
+            ]
+          },
+          "showPartial": {
+            "title": "Show words as they are heard",
+            "description": "The sentence being spoken, in a dimmer colour, corrected when it ends. About twice the CPU; off: whole sentences only.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show words as they are heard",
+                "es": "Mostrar las palabras según se oyen",
+                "de": "Wörter zeigen, sobald sie gehört werden",
+                "zh-Hans": "边听边显示文字",
+                "zh-Hant": "邊聽邊顯示文字"
+              },
+              "help": {
+                "en": "The sentence being spoken, in a dimmer colour, corrected when it ends. About twice the CPU; off: whole sentences only.",
+                "es": "La frase que se está diciendo, en un color más tenue, corregida al terminar. Cerca del doble de CPU; apagado: solo frases enteras.",
+                "de": "Der Satz, der gerade gesprochen wird, etwas blasser, korrigiert, wenn er endet. Etwa doppelte CPU; aus: nur ganze Sätze.",
+                "zh-Hans": "正在说的句子以较淡的颜色显示，说完后修正。CPU 约翻倍；关闭则只显示完整句子。",
+                "zh-Hant": "正在說的句子以較淡的顏色顯示，說完後修正。CPU 約翻倍；關閉則只顯示完整句子。"
+              }
+            },
+            "type": "boolean"
+          },
+          "translateWith": {
+            "title": "Translate with",
+            "description": "Only while a translated captions widget is on a panel. A local LLM: Ollama, llama.cpp or LM Studio on this machine; only the text goes to it.",
+            "default": "whisper",
+            "x-ui": {
+              "label": {
+                "en": "Translate with",
+                "es": "Traducir con",
+                "de": "Übersetzen mit",
+                "zh-Hans": "翻译方式",
+                "zh-Hant": "翻譯方式"
+              },
+              "help": {
+                "en": "Only while a translated captions widget is on a panel. A local LLM: Ollama, llama.cpp or LM Studio on this machine; only the text goes to it.",
+                "es": "Solo mientras haya un widget de subtítulos traducidos en un panel. Un LLM local: Ollama, llama.cpp o LM Studio en este equipo; solo recibe el texto.",
+                "de": "Nur solange ein Widget mit übersetzten Untertiteln auf einem Panel ist. Ein lokales LLM: Ollama, llama.cpp oder LM Studio auf diesem Rechner; es bekommt nur den Text.",
+                "zh-Hans": "仅在面板上有「翻译字幕」小组件时进行。本地大模型：本机上的 Ollama、llama.cpp 或 LM Studio；只发送文字。",
+                "zh-Hant": "僅在面板上有「翻譯字幕」小工具時進行。本機大型模型：本機上的 Ollama、llama.cpp 或 LM Studio；只傳送文字。"
+              },
+              "labels": {
+                "whisper": {
+                  "en": "Whisper (into English only)",
+                  "es": "Whisper (solo al inglés)",
+                  "de": "Whisper (nur ins Englische)",
+                  "zh-Hans": "Whisper（只能译成英文）",
+                  "zh-Hant": "Whisper（只能譯成英文）"
+                },
+                "llm": {
+                  "en": "A local LLM (any language)",
+                  "es": "Un LLM local (cualquier idioma)",
+                  "de": "Ein lokales LLM (jede Sprache)",
+                  "zh-Hans": "本地大模型（任意语言）",
+                  "zh-Hant": "本機大型模型（任意語言）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "whisper",
+              "llm"
+            ]
+          },
+          "translateTo": {
+            "title": "Translate into (LLM)",
+            "default": "en",
+            "x-ui": {
+              "label": {
+                "en": "Translate into (LLM)",
+                "es": "Traducir al (LLM)",
+                "de": "Übersetzen ins (LLM)",
+                "zh-Hans": "译成（大模型）",
+                "zh-Hant": "譯成（大型模型）"
+              },
+              "labels": {
+                "en": {
+                  "en": "English",
+                  "es": "inglés",
+                  "de": "Englisch",
+                  "zh-Hans": "英语",
+                  "zh-Hant": "英文"
+                },
+                "es": {
+                  "en": "Spanish",
+                  "es": "español",
+                  "de": "Spanisch",
+                  "zh-Hans": "西班牙语",
+                  "zh-Hant": "西班牙文"
+                },
+                "de": {
+                  "en": "German",
+                  "es": "alemán",
+                  "de": "Deutsch",
+                  "zh-Hans": "德语",
+                  "zh-Hant": "德文"
+                },
+                "zh": {
+                  "en": "Chinese",
+                  "es": "chino",
+                  "de": "Chinesisch",
+                  "zh-Hans": "中文",
+                  "zh-Hant": "中文"
+                },
+                "fr": {
+                  "en": "French",
+                  "es": "francés",
+                  "de": "Französisch",
+                  "zh-Hans": "法语",
+                  "zh-Hant": "法文"
+                },
+                "it": {
+                  "en": "Italian",
+                  "es": "italiano",
+                  "de": "Italienisch",
+                  "zh-Hans": "意大利语",
+                  "zh-Hant": "義大利文"
+                },
+                "pt": {
+                  "en": "Portuguese",
+                  "es": "portugués",
+                  "de": "Portugiesisch",
+                  "zh-Hans": "葡萄牙语",
+                  "zh-Hant": "葡萄牙文"
+                },
+                "ca": {
+                  "en": "Catalan",
+                  "es": "catalán",
+                  "de": "Katalanisch",
+                  "zh-Hans": "加泰罗尼亚语",
+                  "zh-Hant": "加泰蘭文"
+                },
+                "eu": {
+                  "en": "Basque",
+                  "es": "euskera",
+                  "de": "Baskisch",
+                  "zh-Hans": "巴斯克语",
+                  "zh-Hant": "巴斯克文"
+                },
+                "gl": {
+                  "en": "Galician",
+                  "es": "gallego",
+                  "de": "Galicisch",
+                  "zh-Hans": "加利西亚语",
+                  "zh-Hant": "加利西亞文"
+                },
+                "nl": {
+                  "en": "Dutch",
+                  "es": "neerlandés",
+                  "de": "Niederländisch",
+                  "zh-Hans": "荷兰语",
+                  "zh-Hant": "荷蘭文"
+                },
+                "pl": {
+                  "en": "Polish",
+                  "es": "polaco",
+                  "de": "Polnisch",
+                  "zh-Hans": "波兰语",
+                  "zh-Hant": "波蘭文"
+                },
+                "ru": {
+                  "en": "Russian",
+                  "es": "ruso",
+                  "de": "Russisch",
+                  "zh-Hans": "俄语",
+                  "zh-Hant": "俄文"
+                },
+                "uk": {
+                  "en": "Ukrainian",
+                  "es": "ucraniano",
+                  "de": "Ukrainisch",
+                  "zh-Hans": "乌克兰语",
+                  "zh-Hant": "烏克蘭文"
+                },
+                "ja": {
+                  "en": "Japanese",
+                  "es": "japonés",
+                  "de": "Japanisch",
+                  "zh-Hans": "日语",
+                  "zh-Hant": "日文"
+                },
+                "ko": {
+                  "en": "Korean",
+                  "es": "coreano",
+                  "de": "Koreanisch",
+                  "zh-Hans": "韩语",
+                  "zh-Hant": "韓文"
+                },
+                "ar": {
+                  "en": "Arabic",
+                  "es": "árabe",
+                  "de": "Arabisch",
+                  "zh-Hans": "阿拉伯语",
+                  "zh-Hant": "阿拉伯文"
+                },
+                "hi": {
+                  "en": "Hindi",
+                  "es": "hindi",
+                  "de": "Hindi",
+                  "zh-Hans": "印地语",
+                  "zh-Hant": "印地文"
+                },
+                "tr": {
+                  "en": "Turkish",
+                  "es": "turco",
+                  "de": "Türkisch",
+                  "zh-Hans": "土耳其语",
+                  "zh-Hant": "土耳其文"
+                },
+                "sv": {
+                  "en": "Swedish",
+                  "es": "sueco",
+                  "de": "Schwedisch",
+                  "zh-Hans": "瑞典语",
+                  "zh-Hant": "瑞典文"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "de",
+              "zh",
+              "fr",
+              "it",
+              "pt",
+              "ca",
+              "eu",
+              "gl",
+              "nl",
+              "pl",
+              "ru",
+              "uk",
+              "ja",
+              "ko",
+              "ar",
+              "hi",
+              "tr",
+              "sv"
+            ]
+          },
+          "llmUrl": {
+            "title": "LLM server (OpenAI-compatible)",
+            "description": "Ollama: http://127.0.0.1:11434/v1 · llama-server: http://127.0.0.1:8080/v1 · LM Studio: http://127.0.0.1:1234/v1.",
+            "default": "http://127.0.0.1:11434/v1",
+            "x-ui": {
+              "label": {
+                "en": "LLM server (OpenAI-compatible)",
+                "es": "Servidor LLM (compatible con OpenAI)",
+                "de": "LLM-Server (OpenAI-kompatibel)",
+                "zh-Hans": "大模型服务器（兼容 OpenAI）",
+                "zh-Hant": "大型模型伺服器（相容 OpenAI）"
+              },
+              "help": {
+                "en": "Ollama: http://127.0.0.1:11434/v1 · llama-server: http://127.0.0.1:8080/v1 · LM Studio: http://127.0.0.1:1234/v1.",
+                "es": "Ollama: http://127.0.0.1:11434/v1 · llama-server: http://127.0.0.1:8080/v1 · LM Studio: http://127.0.0.1:1234/v1.",
+                "de": "Ollama: http://127.0.0.1:11434/v1 · llama-server: http://127.0.0.1:8080/v1 · LM Studio: http://127.0.0.1:1234/v1.",
+                "zh-Hans": "Ollama：http://127.0.0.1:11434/v1 · llama-server：http://127.0.0.1:8080/v1 · LM Studio：http://127.0.0.1:1234/v1。",
+                "zh-Hant": "Ollama：http://127.0.0.1:11434/v1 · llama-server：http://127.0.0.1:8080/v1 · LM Studio：http://127.0.0.1:1234/v1。"
+              },
+              "advanced": true,
+              "format": "url"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "llmModel": {
+            "title": "LLM model",
+            "default": "qwen2.5:3b",
+            "x-ui": {
+              "label": {
+                "en": "LLM model",
+                "es": "Modelo del LLM",
+                "de": "LLM-Modell",
+                "zh-Hans": "大模型名称",
+                "zh-Hant": "大型模型名稱"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "listenFrom": {
+            "title": "Listen only from",
+            "description": "Empty: at any hour.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Listen only from",
+                "es": "Escuchar solo desde",
+                "de": "Nur zuhören ab",
+                "zh-Hans": "仅在此时间之后收听",
+                "zh-Hant": "僅在此時間之後收聽"
+              },
+              "help": {
+                "en": "Empty: at any hour.",
+                "es": "Vacío: a cualquier hora.",
+                "de": "Leer: zu jeder Stunde.",
+                "zh-Hans": "留空 = 任何时间。",
+                "zh-Hant": "留空 = 任何時間。"
+              },
+              "placeholder": "09:00",
+              "format": "time"
+            },
+            "type": "string"
+          },
+          "listenTo": {
+            "title": "Listen only until",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Listen only until",
+                "es": "Escuchar solo hasta",
+                "de": "Nur zuhören bis",
+                "zh-Hans": "仅在此时间之前收听",
+                "zh-Hant": "僅在此時間之前收聽"
+              },
+              "placeholder": "18:00",
+              "format": "time"
+            },
+            "type": "string"
+          },
+          "onlyWorkHours": {
+            "title": "Only in work hours",
+            "description": "The working week of Settings.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Only in work hours",
+                "es": "Solo en horario de trabajo",
+                "de": "Nur während der Arbeitszeit",
+                "zh-Hans": "仅在工作时间",
+                "zh-Hant": "僅在工作時間"
+              },
+              "help": {
+                "en": "The working week of Settings.",
+                "es": "La semana laboral de Ajustes.",
+                "de": "Die Arbeitswoche aus den Einstellungen.",
+                "zh-Hans": "使用「设置」中的工作周。",
+                "zh-Hant": "使用「設定」中的工作週。"
+              }
+            },
+            "type": "boolean"
+          },
+          "forgetAfterMs": {
+            "title": "Forget what was said after",
+            "description": "The text is only in memory, and goes after this long. 0: when Kiosko stops.",
+            "default": 600000,
+            "x-ui": {
+              "label": {
+                "en": "Forget what was said after",
+                "es": "Olvidar lo dicho al cabo de",
+                "de": "Gesagtes vergessen nach",
+                "zh-Hans": "多久后忘记说过的话",
+                "zh-Hant": "多久後忘記說過的話"
+              },
+              "help": {
+                "en": "The text is only in memory, and goes after this long. 0: when Kiosko stops.",
+                "es": "El texto solo está en memoria, y se borra pasado este tiempo. 0: al parar Kiosko.",
+                "de": "Der Text ist nur im Arbeitsspeicher und wird nach dieser Zeit gelöscht. 0: wenn Kiosko endet.",
+                "zh-Hans": "文字只保存在内存中，超过这段时间即删除。0 = Kiosko 停止时。",
+                "zh-Hant": "文字只保存在記憶體中，超過這段時間即刪除。0 = Kiosko 停止時。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "sensitivity": {
+            "title": "Voice sensitivity",
+            "description": "Higher hears quieter voices, and more noise.",
+            "default": 50,
+            "x-ui": {
+              "label": {
+                "en": "Voice sensitivity",
+                "es": "Sensibilidad a la voz",
+                "de": "Stimmempfindlichkeit",
+                "zh-Hans": "语音灵敏度",
+                "zh-Hant": "語音靈敏度"
+              },
+              "help": {
+                "en": "Higher hears quieter voices, and more noise.",
+                "es": "Más alta oye voces más bajas, y más ruido.",
+                "de": "Höher hört leisere Stimmen, und mehr Lärm.",
+                "zh-Hans": "越高越能听到小声说话，也会听到更多噪音。",
+                "zh-Hant": "越高越能聽到小聲說話，也會聽到更多雜音。"
+              },
+              "advanced": true,
+              "unit": "%",
+              "slider": true
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "serverUrl": {
+            "title": "whisper-server already running",
+            "description": "Empty: Kiosko starts its own while captions run. On this machine (or the local network, if allowed below); never the internet.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "whisper-server already running",
+                "es": "whisper-server ya en marcha",
+                "de": "Laufender whisper-server",
+                "zh-Hans": "已在运行的 whisper-server",
+                "zh-Hant": "已在執行的 whisper-server"
+              },
+              "help": {
+                "en": "Empty: Kiosko starts its own while captions run. On this machine (or the local network, if allowed below); never the internet.",
+                "es": "Vacío: Kiosko arranca el suyo mientras haya subtítulos. En este equipo (o la red local, si lo permites abajo); nunca internet.",
+                "de": "Leer: Kiosko startet einen eigenen, solange Untertitel laufen. Auf diesem Rechner (oder im lokalen Netz, wenn unten erlaubt); nie das Internet.",
+                "zh-Hans": "留空 = 有字幕时 Kiosko 自行启动。须在本机（若下方允许，也可在局域网）；绝不经由互联网。",
+                "zh-Hant": "留空 = 有字幕時 Kiosko 自行啟動。須在本機（若下方允許，也可在區域網路）；絕不經由網際網路。"
+              },
+              "advanced": true,
+              "placeholder": "http://127.0.0.1:8080",
+              "format": "url"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "allowLan": {
+            "title": "Allow servers on the local network",
+            "description": "For a whisper-server or an LLM on another computer at home: the audio (or the text) then leaves this one.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Allow servers on the local network",
+                "es": "Permitir servidores de la red local",
+                "de": "Server im lokalen Netz erlauben",
+                "zh-Hans": "允许局域网中的服务器",
+                "zh-Hant": "允許區域網路中的伺服器"
+              },
+              "help": {
+                "en": "For a whisper-server or an LLM on another computer at home: the audio (or the text) then leaves this one.",
+                "es": "Para un whisper-server o un LLM en otro ordenador de casa: el audio (o el texto) sale entonces de este.",
+                "de": "Für einen whisper-server oder ein LLM auf einem anderen Rechner zu Hause: Ton (oder Text) verlässt dann diesen.",
+                "zh-Hans": "用于家中另一台电脑上的 whisper-server 或大模型：此时音频（或文字）会离开本机。",
+                "zh-Hant": "用於家中另一台電腦上的 whisper-server 或大型模型：此時音訊（或文字）會離開本機。"
+              },
+              "advanced": true
+            },
+            "type": "boolean"
+          },
+          "enginePath": {
+            "title": "whisper-server program",
+            "description": "Empty: looked for on the PATH (whisper-server, whisper-cpp-server).",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "whisper-server program",
+                "es": "Programa whisper-server",
+                "de": "whisper-server-Programm",
+                "zh-Hans": "whisper-server 程序",
+                "zh-Hant": "whisper-server 程式"
+              },
+              "help": {
+                "en": "Empty: looked for on the PATH (whisper-server, whisper-cpp-server).",
+                "es": "Vacío: se busca en el PATH (whisper-server, whisper-cpp-server).",
+                "de": "Leer: wird im PATH gesucht (whisper-server, whisper-cpp-server).",
+                "zh-Hans": "留空 = 在 PATH 中查找（whisper-server、whisper-cpp-server）。",
+                "zh-Hant": "留空 = 在 PATH 中尋找（whisper-server、whisper-cpp-server）。"
+              },
+              "advanced": true,
+              "placeholder": "/usr/local/bin/whisper-server",
+              "format": "path"
+            },
+            "x-risk": "exec",
+            "type": "string"
+          },
+          "modelPath": {
+            "title": "Model file of your own",
+            "description": "A whisper.cpp ggml .bin; replaces the model above (nothing is downloaded).",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Model file of your own",
+                "es": "Archivo de modelo propio",
+                "de": "Eigene Modelldatei",
+                "zh-Hans": "自备模型文件",
+                "zh-Hant": "自備模型檔案"
+              },
+              "help": {
+                "en": "A whisper.cpp ggml .bin; replaces the model above (nothing is downloaded).",
+                "es": "Un .bin ggml de whisper.cpp; sustituye al modelo de arriba (no se descarga nada).",
+                "de": "Eine whisper.cpp-ggml-.bin; ersetzt das Modell oben (nichts wird geladen).",
+                "zh-Hans": "whisper.cpp 的 ggml .bin 文件；取代上面的模型（不下载）。",
+                "zh-Hant": "whisper.cpp 的 ggml .bin 檔案；取代上面的模型（不下載）。"
+              },
+              "advanced": true,
+              "placeholder": "~/models/ggml-medium.bin",
+              "format": "path"
+            },
+            "x-risk": "path",
+            "type": "string"
+          },
+          "threads": {
+            "title": "CPU threads",
+            "description": "0: half the cores, at most 4.",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "CPU threads",
+                "es": "Hilos de CPU",
+                "de": "CPU-Threads",
+                "zh-Hans": "CPU 线程数",
+                "zh-Hant": "CPU 執行緒數"
+              },
+              "help": {
+                "en": "0: half the cores, at most 4.",
+                "es": "0: la mitad de los núcleos, como mucho 4.",
+                "de": "0: die Hälfte der Kerne, höchstens 4.",
+                "zh-Hans": "0 = 核心数的一半，最多 4。",
+                "zh-Hant": "0 = 核心數的一半，最多 4。"
+              },
+              "advanced": true
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          },
+          "fitContext": {
+            "title": "Encode only what was said",
+            "description": "Several times faster on short sentences; turn it off if words go missing.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Encode only what was said",
+                "es": "Codificar solo lo dicho",
+                "de": "Nur Gesagtes kodieren",
+                "zh-Hans": "只编码说话的部分",
+                "zh-Hant": "只編碼說話的部分"
+              },
+              "help": {
+                "en": "Several times faster on short sentences; turn it off if words go missing.",
+                "es": "Varias veces más rápido en frases cortas; desactívalo si se pierden palabras.",
+                "de": "Bei kurzen Sätzen mehrfach schneller; ausschalten, wenn Wörter fehlen.",
+                "zh-Hans": "短句可快数倍；若有漏字可关闭。",
+                "zh-Hant": "短句可快數倍；若有漏字可關閉。"
+              },
+              "advanced": true
+            },
+            "type": "boolean"
+          },
+          "tool": {
+            "title": "Capture program",
+            "description": "Automatic: pw-record, parec, arecord or ffmpeg on Linux; ffmpeg on macOS and Windows.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Capture program",
+                "es": "Programa de captura",
+                "de": "Aufnahmeprogramm",
+                "zh-Hans": "采集程序",
+                "zh-Hant": "擷取程式"
+              },
+              "help": {
+                "en": "Automatic: pw-record, parec, arecord or ffmpeg on Linux; ffmpeg on macOS and Windows.",
+                "es": "Automático: pw-record, parec, arecord o ffmpeg en Linux; ffmpeg en macOS y Windows.",
+                "de": "Automatisch: pw-record, parec, arecord oder ffmpeg unter Linux; ffmpeg unter macOS und Windows.",
+                "zh-Hans": "自动：Linux 上依次尝试 pw-record、parec、arecord、ffmpeg；macOS 和 Windows 用 ffmpeg。",
+                "zh-Hant": "自動：Linux 上依序嘗試 pw-record、parec、arecord、ffmpeg；macOS 和 Windows 用 ffmpeg。"
+              },
+              "advanced": true,
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hans": "自动",
+                  "zh-Hant": "自動"
+                },
+                "pw-record": "pw-record (PipeWire)",
+                "parec": "parec (PulseAudio)",
+                "arecord": "arecord (ALSA)",
+                "ffmpeg": "ffmpeg"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "pw-record",
+              "parec",
+              "arecord",
+              "ffmpeg"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "captions",
+      "name": {
+        "en": "Captions",
+        "es": "Subtítulos",
+        "de": "Untertitel",
+        "zh-Hans": "字幕",
+        "zh-Hant": "字幕"
+      },
+      "icon": "captions",
+      "widgets": [
+        "captions/live"
+      ],
+      "layouts": [
+        "wide"
+      ]
+    },
+    {
+      "id": "meeting",
+      "name": {
+        "en": "Meeting with translation",
+        "es": "Reunión con traducción",
+        "de": "Besprechung mit Übersetzung",
+        "zh-Hans": "会议（含翻译）",
+        "zh-Hant": "會議（含翻譯）"
+      },
+      "icon": "languages",
+      "widgets": [
+        "captions/live",
+        "captions/translated"
+      ],
+      "layouts": [
+        "wide",
+        "tall"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-captions/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-captions#readme"
+  },
+  "resources": {
+    "memoryMb": 400,
+    "cpu": "high"
+  }
+}
