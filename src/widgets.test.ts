@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { createCanvas } from '@napi-rs/canvas';
 import * as kit from '@loksly/lcd-canvas-kit';
 import { THEMES, createBaseContext, defaultsOf, type WidgetDefinition } from '@kiosko/sdk';
-import { renderWidget, widgetState } from '@kiosko/sdk/testing';
+import { registerPanelFonts, renderWidget, widgetState } from '@kiosko/sdk/testing';
 import { demoData } from './demo.ts';
 import { MIN_PX, SOURCE } from './draw.ts';
 import { lastSeen, resetSeen } from './seen.ts';
@@ -41,6 +41,9 @@ function variants(): [string, CaptionsData][] {
   const llmDown: CaptionsData = { ...base, translateWith: 'llm', translateTo: 'de', translateError: 'LLM: connect ECONNREFUSED 127.0.0.1:11434' };
   return [['demo', d], ['long', long], ['chinese', chinese], ['silent', silent], ['old lines', old], ...states, ['monitor', monitor], ['test file', file], ['llm down', llmDown]];
 }
+
+// `paint` uses a canvas of its own: with the panel's letters from the start, not only once `renderWidget` has loaded them.
+registerPanelFonts();
 
 const M = 16;
 function paint(w: WidgetDefinition<any, any>, data: CaptionsData | undefined, size: { w: number; h: number }, locale: string, extra: { cacheDir?: string; preview?: boolean } = {}) {
@@ -98,8 +101,11 @@ test('live: the last lines, newest at the bottom, the sentence in progress last;
   const es = texts(live, demoData(NOW, 'es'), { w: 1920, h: 200 }, 'es');
   assert.equal(es[0], 'Escuchando');
   assert.ok(es.some((x) => /presupuesto/.test(x)));
-  // A speaker change starts with a dash.
-  assert.ok(texts(live, v.long, { w: 1920, h: 140 }).some((x) => x.startsWith('– So the plan')));
+  // A speaker change starts with a dash (a short line, so it is on show however the font wraps the lines before it).
+  const turn: CaptionsData = { ...v.demo!, lines: [...v.demo!.lines, { id: 9, at: NOW - 1000, text: 'So the plan is simple.', lang: 'en', turn: true }], partial: undefined };
+  assert.ok(texts(live, turn, { w: 1920, h: 140 }).includes('– So the plan is simple.'));
+  // A long one shows its end, the newest words: what scrolls off is its start.
+  assert.ok(texts(live, v.long, { w: 1920, h: 140 }).join(' ').includes('has to change as well.'));
   // Chinese is wrapped by character, and fits.
   const zh = texts(live, v.chinese, { w: 1920, h: 200 }, 'zh-Hans');
   assert.equal(zh[0], '正在收听');
