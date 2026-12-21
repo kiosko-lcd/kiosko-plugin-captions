@@ -68,7 +68,7 @@
     "test": "node --max-old-space-size=1536 --conditions=source --test \"src/**/*.test.ts\"",
     "check": "tsc -p tsconfig.json",
     "docs": "node --conditions=source scripts/docs.ts",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "node ../../kiosko/scripts/audit.mjs --fresh && npm run build"
   },
   "peerDependencies": {
     "@kiosko/sdk": "^0.2.0"
